@@ -2,10 +2,11 @@
 	import { page } from '$app/stores';
 	import { base } from '$app/paths';
 	import { siteConfig } from '$lib/config.js';
+	import { isHomeRoute, isActiveNav } from '$lib/nav.js';
 	import Icon from '$lib/components/Icon.svelte';
 
-	let currentPage = $derived($page.url.pathname);
-	let isHome = $derived(currentPage === base + '/' || currentPage === base || currentPage === '/');
+	let routeId = $derived($page.route.id);
+	let isHome = $derived(isHomeRoute(routeId));
 	let navItems = $derived(isHome ? siteConfig.landingNav : siteConfig.navigation);
 
 	let open = $state(false);
@@ -23,8 +24,7 @@
 	}
 
 	function isActive(item) {
-		if (isHome || item.href.startsWith('#')) return false;
-		return currentPage === base + item.href || currentPage.startsWith(base + item.href + '/');
+		return !isHome && isActiveNav(routeId, item.href);
 	}
 </script>
 

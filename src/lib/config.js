@@ -23,21 +23,23 @@ export const siteConfig = {
 		location: 'Posadas, Misiones, Argentina'
 	},
 
-	// Navegación de la landing (anclas a las secciones del Manual Institucional)
+	// Navegación de la landing: anclas a las secciones numeradas del Manual
+	// Institucional. `n` es el número de la sección (el footer lo muestra como índice).
 	landingNav: [
-		{ name: 'Nosotros', href: '#nosotros' },
-		{ name: 'Soluciones', href: '#soluciones' },
-		{ name: 'Cómo trabajamos', href: '#metodo' },
-		{ name: 'Proyectos', href: '#proyectos' },
-		{ name: 'Contacto', href: '#contacto' }
+		{ name: 'Nosotros', href: '#nosotros', n: '01' },
+		{ name: 'Soluciones', href: '#soluciones', n: '03' },
+		{ name: 'Cómo trabajamos', href: '#metodo', n: '04' },
+		{ name: 'Proyectos', href: '#proyectos', n: '06' },
+		{ name: 'Contacto', href: '#contacto', n: '07' }
 	],
 
-	// Navegación del resto de las páginas
+	// Navegación del resto de las páginas. /about se llama "Institucional" (el rótulo
+	// de esa página) para que "Nosotros" nombre solo a la sección 01 de la landing.
 	navigation: [
 		{ name: 'Inicio', href: '/' },
 		{ name: 'Proyectos', href: '/projects' },
 		{ name: 'Lista', href: '/list' },
 		{ name: 'Mapa', href: '/map' },
-		{ name: 'Nosotros', href: '/about' }
+		{ name: 'Institucional', href: '/about' }
 	]
 };

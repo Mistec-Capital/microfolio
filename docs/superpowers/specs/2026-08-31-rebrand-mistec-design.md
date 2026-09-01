@@ -128,6 +128,7 @@ Carpeta fuente en el repo: `brand/signos/` con los 16 PNG originales del zip (si
 |---|---|---|
 | `static/brand/mistec-horizontal-bone.png` | `mistec-bloque-horizontal-transparente-bone.png` | `trim()` de márgenes transparentes; ancho final 720 px (se muestra a 112 px CSS; 1× = 112, 2× = 224, sobra) |
 | `static/brand/mistec-isotipo-bone.png` | `mistec-isotipo-transparente-bone.png` | `trim()`; 240 px |
+| `static/brand/mistec-vertical-bone.png` | `mistec-bloque-vertical-transparente-bone.png` | `trim()`; 256 px de alto (se muestra a 64 px CSS en el footer: el cierre lleva el bloque vertical, Manual de Identidad §03) |
 | `static/brand/mistec-logo-512.png` | `mistec-isotipo-negativo.png` | resize 512 (para JSON-LD `logo`) |
 | `static/favicon.ico` | `mistec-isotipo-negativo.png` | 16 + 32 + 48 (ICO multi-tamaño; si `sharp` no escribe ICO, se genera PNG 32 y se empaqueta con un script mínimo o se usa `png-to-ico` como devDependency) |
 | `static/favicon-96.png`, `static/favicon-192.png` | ídem | resize |
@@ -236,7 +237,9 @@ Copy: todo el texto de esta sección es **literal o condensado del Manual Instit
 
 ### 5.8 Navegación de la landing (`config.js → landingNav`)
 
-`Nosotros #nosotros` · `Soluciones #soluciones` · `Cómo trabajamos #metodo` · `Proyectos #proyectos` · `Contacto #contacto`. Sin "Ver todos".
+`Nosotros #nosotros` · `Soluciones #soluciones` · `Cómo trabajamos #metodo` · `Proyectos #proyectos` · `Contacto #contacto`. Sin "Ver todos". Cada ítem lleva `n` (01 · 03 · 04 · 06 · 07), el número de su sección: el header no lo muestra; el footer sí, como índice.
+
+En `navigation` (resto de las páginas) `/about` se llama **Institucional** —su kicker— y no "Nosotros", para que "Nosotros" nombre solo a la sección 01 y header y footer compartan vocabulario.
 
 ### 5.9 Contenido
 
@@ -323,7 +326,7 @@ Regla general: se conserva la lógica y la estructura de datos; se reemplazan cl
 ### 7.9 `AkFooter.svelte` — la firma
 
 - `border-top: 1px solid var(--rule)`, `padding-block: var(--s-4)`.
-- Grid 12: cols 1–4: `img` isotipo bone 40 px de alto + `p.t-nota` (margin-top `--s-2`, `max-width: 32ch`): `Ingeniería de software y soluciones digitales para organizaciones públicas y privadas. Posadas, Misiones, Argentina.` Cols 6–7 `Empresa` (Nosotros `/about`, Proyectos `/projects`, Lista `/list`, Mapa `/map`); cols 8–9 `Soluciones` (anchor `/#soluciones`, `/#metodo`, `/#alcance`); cols 10–12 `Contacto` (email, WhatsApp, ubicación). Títulos de columna `.t-kicker`, links `.link .t-nota`.
+- Grid 12: cols 1–4: `img` **bloque vertical** bone 64 px de alto (el cierre lleva el bloque vertical, no el isotipo suelto: Manual de Identidad §03 "cuándo usar cada una") + `p.t-nota` (margin-top `--s-2`, `max-width: 32ch`): `Ingeniería de software y soluciones digitales para organizaciones públicas y privadas. Posadas, Misiones, Argentina.` Cols 6–7 `Índice`: las secciones de `landingNav` con su número (`01 · Nosotros` … `07 · Contacto`), anclas con base (`/#nosotros`) para que funcionen desde cualquier página; cols 8–9 `Sitio`: `navigation` sin Inicio (Proyectos `/projects`, Lista `/list`, Mapa `/map`, Institucional `/about`); cols 10–12 `Contacto` (email, WhatsApp, ubicación). Títulos de columna `.t-kicker`, links `.link .t-nota`. Header y footer usan el mismo vocabulario y las mismas fuentes (`landingNav`, `navigation`).
 - Fila inferior (`border-top rule`, `padding-top: var(--s-2)`, `.t-nota`): `© {año} MisTec` a la izquierda; `Posadas, Misiones · Argentina · Desde {siteConfig.founded}` (2021)`` a la derecha. Sin versión, sin email repetido.
 
 ### 7.10 Limpieza
