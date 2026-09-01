@@ -215,7 +215,7 @@ Copy: todo el texto de esta sección es **literal o condensado del Manual Instit
   - `{stats.total}` — `proyectos desarrollados`
   - `{stats.countries}` — `países`
   - `{stats.government}` — `organismos públicos`
-  - `{new Date().getFullYear() - 2020}` — `años de trayectoria`
+  - `{new Date().getFullYear() - Number(siteConfig.founded)}` (fundación 2021) — `años de trayectoria`
 - Nota (`margin-top: var(--s-3)`, `p.t-nota`): `Sectores — Administración Pública · Empresas Privadas · Industria · Comercio · Salud · Educación · Servicios · Organizaciones Sociales`.
 
 ### 5.6 · 06 Proyectos (`#proyectos`)
@@ -292,7 +292,7 @@ Regla general: se conserva la lógica y la estructura de datos; se reemplazan cl
 
 ### 7.5 `/projects`
 
-- Cabecera: `p.t-kicker` `Índice`, `h1.t-titulo` "Todos los *proyectos*." (cols 1–8), `p.t-bajada` `{n} proyectos desde 2020, filtrables por categoría y búsqueda.` Sin `SerialNumber`.
+- Cabecera: `p.t-kicker` `Índice`, `h1.t-titulo` "Todos los *proyectos*." (cols 1–8), `p.t-bajada` `{n} proyectos desde {siteConfig.founded}, filtrables por categoría y búsqueda.` Sin `SerialNumber`.
 - `AkFilters`: input `.input` sin ícono (no hay lupa en el set y no hace falta: el placeholder `Buscar por título, descripción o tag` ya explica el campo); botones de categoría `.tag` / `.tag-active`; contador `.t-nota` `{n} proyectos`.
 - Grilla con `gap: 1px; background: var(--rule)` y cards `background: var(--ink)`.
 - Vacío: `p.t-cuerpo` mist `No hay proyectos que coincidan con la búsqueda.`
@@ -324,7 +324,7 @@ Regla general: se conserva la lógica y la estructura de datos; se reemplazan cl
 
 - `border-top: 1px solid var(--rule)`, `padding-block: var(--s-4)`.
 - Grid 12: cols 1–4: `img` isotipo bone 40 px de alto + `p.t-nota` (margin-top `--s-2`, `max-width: 32ch`): `Ingeniería de software y soluciones digitales para organizaciones públicas y privadas. Posadas, Misiones, Argentina.` Cols 6–7 `Empresa` (Nosotros `/about`, Proyectos `/projects`, Lista `/list`, Mapa `/map`); cols 8–9 `Soluciones` (anchor `/#soluciones`, `/#metodo`, `/#alcance`); cols 10–12 `Contacto` (email, WhatsApp, ubicación). Títulos de columna `.t-kicker`, links `.link .t-nota`.
-- Fila inferior (`border-top rule`, `padding-top: var(--s-2)`, `.t-nota`): `© {año} MisTec` a la izquierda; `Posadas, Misiones · Argentina · Desde 2020` a la derecha. Sin versión, sin email repetido.
+- Fila inferior (`border-top rule`, `padding-top: var(--s-2)`, `.t-nota`): `© {año} MisTec` a la izquierda; `Posadas, Misiones · Argentina · Desde {siteConfig.founded}` (2021)`` a la derecha. Sin versión, sin email repetido.
 
 ### 7.10 Limpieza
 

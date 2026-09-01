@@ -2,6 +2,7 @@
 	import AkProjectCard from '$lib/components/AkProjectCard.svelte';
 	import AkFilters from '$lib/components/AkFilters.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { siteConfig } from '$lib/config.js';
 	import { scrollReveal } from '$lib/actions/scrollReveal.js';
 
 	let { data } = $props();
@@ -16,7 +17,7 @@
 	let huecosLg = $derived([...Array((3 - (filteredProjects.length % 3)) % 3).keys()]);
 
 	let description = $derived(
-		`Índice de los ${projects.length} proyectos desarrollados por MisTec desde 2020: productos digitales, sistemas para organismos públicos y desarrollos a medida.`
+		`Índice de los ${projects.length} proyectos desarrollados por MisTec desde ${siteConfig.founded}: productos digitales, sistemas para organismos públicos y desarrollos a medida.`
 	);
 </script>
 
@@ -29,7 +30,7 @@
 			Todos los <span class="accent">proyectos</span>.
 		</h1>
 		<p class="t-bajada reveal reveal-2 mt-s2 col-span-12">
-			{projects.length} proyectos desde 2020, filtrables por categoría y búsqueda.
+			{projects.length} proyectos desde {siteConfig.founded}, filtrables por categoría y búsqueda.
 		</p>
 	</header>
 

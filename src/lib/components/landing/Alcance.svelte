@@ -1,9 +1,10 @@
 <script>
 	import SectionHead from './SectionHead.svelte';
+	import { siteConfig } from '$lib/config.js';
 
 	let { stats } = $props();
 
-	const anios = new Date().getFullYear() - 2020;
+	const anios = new Date().getFullYear() - Number(siteConfig.founded);
 
 	let cifras = $derived([
 		{ valor: stats.total, label: 'proyectos desarrollados' },

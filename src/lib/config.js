@@ -9,7 +9,7 @@ export const siteConfig = {
 	siteUrl: 'https://mistec-capital.com',
 	defaultOgImage: '/og-default.jpg',
 	locale: 'es_AR',
-	founded: '2020',
+	founded: '2021',
 
 	socialLinks: {
 		github: 'https://github.com/mistec-capital',

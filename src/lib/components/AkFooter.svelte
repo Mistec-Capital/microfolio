@@ -75,7 +75,7 @@
 			class="t-nota mt-s4 gap-s1 border-rule pt-s2 flex flex-col border-t md:flex-row md:justify-between"
 		>
 			<span>© {year} MisTec</span>
-			<span>Posadas, Misiones · Argentina · Desde 2020</span>
+			<span>Posadas, Misiones · Argentina · Desde {siteConfig.founded}</span>
 		</div>
 	</div>
 </footer>
