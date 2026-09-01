@@ -39,7 +39,7 @@
 	--d-media: 240ms;
 	--d-larga: 480ms;
 	--ease: cubic-bezier(0.2, 0, 0, 1);
-	--stagger: 60ms;
+	--stagger: 30ms;
 }
 @media (min-width: 768px) {
 	:root {
@@ -388,41 +388,51 @@
 		margin-block: var(--s-3);
 	}
 
-	/* ---- Revelado: sobre su propio eje, sin trasladarse ---- */
+	/* ---- Revelado: sobre su propio eje, sin trasladarse ----
+	   El estado oculto es solo opacidad. Si el elemento estuviera recortado con
+	   clip-path, Chrome lo considera sin área y el IntersectionObserver nunca lo
+	   da por intersecado (el revelado solo llegaba por el fallback de 3 s). El
+	   recorte vive dentro de la animación, cuando ya no hace falta observarlo.
+	   Duración media: a 480 ms el bloque se leía como "cargando". */
 	.reveal {
 		opacity: 0;
-		clip-path: inset(0 0 100% 0);
-		transition:
-			opacity var(--d-larga) var(--ease),
-			clip-path var(--d-larga) var(--ease);
 	}
 	.reveal.visible {
-		opacity: 1;
-		clip-path: inset(0);
+		animation: reveal var(--d-media) var(--ease) both;
 	}
-	.reveal-1 {
-		transition-delay: calc(var(--stagger) * 1);
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			clip-path: inset(0 0 100% 0);
+		}
+		to {
+			opacity: 1;
+			clip-path: inset(0);
+		}
 	}
-	.reveal-2 {
-		transition-delay: calc(var(--stagger) * 2);
+	.reveal-1.visible {
+		animation-delay: calc(var(--stagger) * 1);
 	}
-	.reveal-3 {
-		transition-delay: calc(var(--stagger) * 3);
+	.reveal-2.visible {
+		animation-delay: calc(var(--stagger) * 2);
 	}
-	.reveal-4 {
-		transition-delay: calc(var(--stagger) * 4);
+	.reveal-3.visible {
+		animation-delay: calc(var(--stagger) * 3);
 	}
-	.reveal-5 {
-		transition-delay: calc(var(--stagger) * 5);
+	.reveal-4.visible {
+		animation-delay: calc(var(--stagger) * 4);
 	}
-	.reveal-6 {
-		transition-delay: calc(var(--stagger) * 6);
+	.reveal-5.visible {
+		animation-delay: calc(var(--stagger) * 5);
+	}
+	.reveal-6.visible {
+		animation-delay: calc(var(--stagger) * 6);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.reveal {
+		.reveal,
+		.reveal.visible {
 			opacity: 1;
-			clip-path: none;
-			transition: none;
+			animation: none;
 		}
 	}
 }

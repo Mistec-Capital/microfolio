@@ -83,10 +83,10 @@ Reparto objetivo por pantalla: fondo ≈ 85 %, texto ≈ 13 %, ámbar ≤ 2 %. S
 
 ### 4.4 Motion
 
-- Duraciones: `--d-breve: 120ms` (hover, foco), `--d-media: 240ms` (menú, filtros, cambio de estado), `--d-larga: 480ms` (revelado de sección).
+- Duraciones: `--d-breve: 120ms` (hover, foco), `--d-media: 240ms` (menú, filtros, cambio de estado), `--d-larga: 480ms` (reservada: el revelado usaba esta duración y a 480 ms el bloque se leía como "cargando" al scrollear; pasó a `--d-media`).
 - Easing único: `--ease: cubic-bezier(0.2, 0, 0, 1)` (sale rápido, llega lento).
-- Retardo de grupo: `--stagger: 60ms` (`.reveal-1` … `.reveal-6` = n × 60 ms).
-- Revelado (`.reveal` + acción `scrollReveal`): `opacity: 0 → 1` + `clip-path: inset(0 0 100% 0) → inset(0)` (se revela sobre su propio eje, de arriba hacia abajo). Sin `transform`. `prefers-reduced-motion: reduce` → todo visible sin transición.
+- Retardo de grupo: `--stagger: 30ms` (`.reveal-1` … `.reveal-6` = n × 30 ms; era 60 ms).
+- Revelado (`.reveal` + acción `scrollReveal`): `opacity: 0 → 1` + `clip-path: inset(0 0 100% 0) → inset(0)` (se revela sobre su propio eje, de arriba hacia abajo). Sin `transform`. Duración `--d-media`. El observador arranca el revelado un 20 % del alto de pantalla antes de que el bloque entre (`rootMargin: 0 0 20%`), así al scrollear ya está apareciendo. El estado oculto es solo `opacity: 0`; el `clip-path` va dentro de un `@keyframes` que corre al recibir `.visible`, porque Chrome considera sin área a un elemento recortado a cero y el IntersectionObserver nunca lo intersecaba (el revelado solo llegaba por el fallback de 3 s, y quien scrolleaba antes veía secciones vacías). `prefers-reduced-motion: reduce` → todo visible sin transición.
 - Hover cambia **un** recurso: color (`mist → bone`) o una línea (`border-color: rule → bone`). Prohibido `transform`, `scale`, `translate`, `box-shadow` en hover.
 - Se eliminan: `marquee`, `status-pulse`, `cursor-blink`, `glow-pulse`, `Ticker` (contador), `DeployTicker`, `image-hover-effect`, `.grain-overlay`.
 
