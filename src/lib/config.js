@@ -19,7 +19,7 @@ export const siteConfig = {
 
 	contact: {
 		email: 'mistec.capital@gmail.com',
-		whatsapp: '+54 9 3764 734375',
+		whatsapp: '+54 9 3764 815701',
 		location: 'Posadas, Misiones, Argentina'
 	},
 
