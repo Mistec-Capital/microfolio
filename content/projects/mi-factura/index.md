@@ -1,5 +1,5 @@
 ---
-title: 'MiInvoice - Facturación Electrónica Multi-empresa'
+title: 'MiFactura - Facturación Electrónica Multi-empresa'
 date: '2025-12-01'
 location: 'Posadas, Misiones, Argentina'
 coordinates: [-27.3671, -55.8961]
@@ -15,7 +15,7 @@ featured: false
 
 ## Descripción
 
-MiInvoice es una plataforma de facturación pensada para administrar varias empresas desde una misma instalación. Cada empresa tiene sus propios clientes, productos, numeración y configuración fiscal, y emite facturas electrónicas ante ARCA (ex AFIP) con su propio CUIT y certificado: el sistema no es un único emisor, sino un orquestador multi-emisor.
+MiFactura es una plataforma de facturación pensada para administrar varias empresas desde una misma instalación. Cada empresa tiene sus propios clientes, productos, numeración y configuración fiscal, y emite facturas electrónicas ante ARCA (ex AFIP) con su propio CUIT y certificado: el sistema no es un único emisor, sino un orquestador multi-emisor.
 
 Sobre la facturación suma cobranza: links de pago y suscripciones de MercadoPago por empresa, con la confirmación de pagos recibida por webhook.
 
