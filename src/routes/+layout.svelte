@@ -1,16 +1,24 @@
 <script>
 	import '../app.css';
 	import { page } from '$app/stores';
-	import { base } from '$app/paths';
+	import { afterNavigate } from '$app/navigation';
 	import AkHeader from '$lib/components/AkHeader.svelte';
 	import AkFooter from '$lib/components/AkFooter.svelte';
+	import { isHomeRoute } from '$lib/nav.js';
 
 	let { children } = $props();
 
 	// La landing compone sus propias secciones a sangre; el resto usa el contenedor.
-	let isHome = $derived(
-		$page.url.pathname === base + '/' || $page.url.pathname === base || $page.url.pathname === '/'
-	);
+	let isHome = $derived(isHomeRoute($page.route.id));
+
+	// Al llegar a un ancla desde otra página, SvelteKit termina con un scrollTo a la
+	// coordenada exacta del elemento (reset_focus), que ignora scroll-padding-top y
+	// deja el borde de la sección bajo el header. Se repite el scrollIntoView después.
+	afterNavigate(({ to, type }) => {
+		const id = to?.url.hash && decodeURIComponent(to.url.hash.slice(1));
+		if (!id || (type !== 'link' && type !== 'goto')) return;
+		setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0);
+	});
 </script>
 
 <AkHeader />

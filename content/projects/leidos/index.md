@@ -9,7 +9,7 @@ tags: ['marketplace', 'e-commerce', 'libros', 'economía circular', 'sucursales'
 authors:
   - name: 'MisTec'
     role: 'Desarrollo Full Stack'
-status: 'en desarrollo'
+status: 'activo'
 featured: true
 ---
 

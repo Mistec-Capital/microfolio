@@ -83,10 +83,10 @@ Reparto objetivo por pantalla: fondo ≈ 85 %, texto ≈ 13 %, ámbar ≤ 2 %. S
 
 ### 4.4 Motion
 
-- Duraciones: `--d-breve: 120ms` (hover, foco), `--d-media: 240ms` (menú, filtros, cambio de estado), `--d-larga: 480ms` (revelado de sección).
+- Duraciones: `--d-breve: 120ms` (hover, foco), `--d-media: 240ms` (menú, filtros, cambio de estado), `--d-larga: 480ms` (reservada: el revelado usaba esta duración y a 480 ms el bloque se leía como "cargando" al scrollear; pasó a `--d-media`).
 - Easing único: `--ease: cubic-bezier(0.2, 0, 0, 1)` (sale rápido, llega lento).
-- Retardo de grupo: `--stagger: 60ms` (`.reveal-1` … `.reveal-6` = n × 60 ms).
-- Revelado (`.reveal` + acción `scrollReveal`): `opacity: 0 → 1` + `clip-path: inset(0 0 100% 0) → inset(0)` (se revela sobre su propio eje, de arriba hacia abajo). Sin `transform`. `prefers-reduced-motion: reduce` → todo visible sin transición.
+- Retardo de grupo: `--stagger: 30ms` (`.reveal-1` … `.reveal-6` = n × 30 ms; era 60 ms).
+- Revelado (`.reveal` + acción `scrollReveal`): `opacity: 0 → 1` + `clip-path: inset(0 0 100% 0) → inset(0)` (se revela sobre su propio eje, de arriba hacia abajo). Sin `transform`. Duración `--d-media`. El observador arranca el revelado un 20 % del alto de pantalla antes de que el bloque entre (`rootMargin: 0 0 20%`), así al scrollear ya está apareciendo. El estado oculto es solo `opacity: 0`; el `clip-path` va dentro de un `@keyframes` que corre al recibir `.visible`, porque Chrome considera sin área a un elemento recortado a cero y el IntersectionObserver nunca lo intersecaba (el revelado solo llegaba por el fallback de 3 s, y quien scrolleaba antes veía secciones vacías). `prefers-reduced-motion: reduce` → todo visible sin transición.
 - Hover cambia **un** recurso: color (`mist → bone`) o una línea (`border-color: rule → bone`). Prohibido `transform`, `scale`, `translate`, `box-shadow` en hover.
 - Se eliminan: `marquee`, `status-pulse`, `cursor-blink`, `glow-pulse`, `Ticker` (contador), `DeployTicker`, `image-hover-effect`, `.grain-overlay`.
 
@@ -128,6 +128,7 @@ Carpeta fuente en el repo: `brand/signos/` con los 16 PNG originales del zip (si
 |---|---|---|
 | `static/brand/mistec-horizontal-bone.png` | `mistec-bloque-horizontal-transparente-bone.png` | `trim()` de márgenes transparentes; ancho final 720 px (se muestra a 112 px CSS; 1× = 112, 2× = 224, sobra) |
 | `static/brand/mistec-isotipo-bone.png` | `mistec-isotipo-transparente-bone.png` | `trim()`; 240 px |
+| `static/brand/mistec-vertical-bone.png` | `mistec-bloque-vertical-transparente-bone.png` | `trim()`; 256 px de alto (se muestra a 64 px CSS en el footer: el cierre lleva el bloque vertical, Manual de Identidad §03) |
 | `static/brand/mistec-logo-512.png` | `mistec-isotipo-negativo.png` | resize 512 (para JSON-LD `logo`) |
 | `static/favicon.ico` | `mistec-isotipo-negativo.png` | 16 + 32 + 48 (ICO multi-tamaño; si `sharp` no escribe ICO, se genera PNG 32 y se empaqueta con un script mínimo o se usa `png-to-ico` como devDependency) |
 | `static/favicon-96.png`, `static/favicon-192.png` | ídem | resize |
@@ -215,7 +216,7 @@ Copy: todo el texto de esta sección es **literal o condensado del Manual Instit
   - `{stats.total}` — `proyectos desarrollados`
   - `{stats.countries}` — `países`
   - `{stats.government}` — `organismos públicos`
-  - `{new Date().getFullYear() - 2020}` — `años de trayectoria`
+  - `{new Date().getFullYear() - Number(siteConfig.founded)}` (fundación 2021) — `años de trayectoria`
 - Nota (`margin-top: var(--s-3)`, `p.t-nota`): `Sectores — Administración Pública · Empresas Privadas · Industria · Comercio · Salud · Educación · Servicios · Organizaciones Sociales`.
 
 ### 5.6 · 06 Proyectos (`#proyectos`)
@@ -236,7 +237,9 @@ Copy: todo el texto de esta sección es **literal o condensado del Manual Instit
 
 ### 5.8 Navegación de la landing (`config.js → landingNav`)
 
-`Nosotros #nosotros` · `Soluciones #soluciones` · `Cómo trabajamos #metodo` · `Proyectos #proyectos` · `Contacto #contacto`. Sin "Ver todos".
+`Nosotros #nosotros` · `Soluciones #soluciones` · `Cómo trabajamos #metodo` · `Proyectos #proyectos` · `Contacto #contacto`. Sin "Ver todos". Cada ítem lleva `n` (01 · 03 · 04 · 06 · 07), el número de su sección: el header no lo muestra; el footer sí, como índice.
+
+En `navigation` (resto de las páginas) `/about` se llama **Institucional** —su kicker— y no "Nosotros", para que "Nosotros" nombre solo a la sección 01 y header y footer compartan vocabulario.
 
 ### 5.9 Contenido
 
@@ -292,7 +295,7 @@ Regla general: se conserva la lógica y la estructura de datos; se reemplazan cl
 
 ### 7.5 `/projects`
 
-- Cabecera: `p.t-kicker` `Índice`, `h1.t-titulo` "Todos los *proyectos*." (cols 1–8), `p.t-bajada` `{n} proyectos desde 2020, filtrables por categoría y búsqueda.` Sin `SerialNumber`.
+- Cabecera: `p.t-kicker` `Índice`, `h1.t-titulo` "Todos los *proyectos*." (cols 1–8), `p.t-bajada` `{n} proyectos desde {siteConfig.founded}, filtrables por categoría y búsqueda.` Sin `SerialNumber`.
 - `AkFilters`: input `.input` sin ícono (no hay lupa en el set y no hace falta: el placeholder `Buscar por título, descripción o tag` ya explica el campo); botones de categoría `.tag` / `.tag-active`; contador `.t-nota` `{n} proyectos`.
 - Grilla con `gap: 1px; background: var(--rule)` y cards `background: var(--ink)`.
 - Vacío: `p.t-cuerpo` mist `No hay proyectos que coincidan con la búsqueda.`
@@ -323,8 +326,8 @@ Regla general: se conserva la lógica y la estructura de datos; se reemplazan cl
 ### 7.9 `AkFooter.svelte` — la firma
 
 - `border-top: 1px solid var(--rule)`, `padding-block: var(--s-4)`.
-- Grid 12: cols 1–4: `img` isotipo bone 40 px de alto + `p.t-nota` (margin-top `--s-2`, `max-width: 32ch`): `Ingeniería de software y soluciones digitales para organizaciones públicas y privadas. Posadas, Misiones, Argentina.` Cols 6–7 `Empresa` (Nosotros `/about`, Proyectos `/projects`, Lista `/list`, Mapa `/map`); cols 8–9 `Soluciones` (anchor `/#soluciones`, `/#metodo`, `/#alcance`); cols 10–12 `Contacto` (email, WhatsApp, ubicación). Títulos de columna `.t-kicker`, links `.link .t-nota`.
-- Fila inferior (`border-top rule`, `padding-top: var(--s-2)`, `.t-nota`): `© {año} MisTec` a la izquierda; `Posadas, Misiones · Argentina · Desde 2020` a la derecha. Sin versión, sin email repetido.
+- Grid 12: cols 1–4: `img` **bloque vertical** bone 64 px de alto (el cierre lleva el bloque vertical, no el isotipo suelto: Manual de Identidad §03 "cuándo usar cada una") + `p.t-nota` (margin-top `--s-2`, `max-width: 32ch`): `Ingeniería de software y soluciones digitales para organizaciones públicas y privadas. Posadas, Misiones, Argentina.` Cols 6–7 `Índice`: las secciones de `landingNav` con su número (`01 · Nosotros` … `07 · Contacto`), anclas con base (`/#nosotros`) para que funcionen desde cualquier página; cols 8–9 `Sitio`: `navigation` sin Inicio (Proyectos `/projects`, Lista `/list`, Mapa `/map`, Institucional `/about`); cols 10–12 `Contacto` (email, WhatsApp, ubicación). Títulos de columna `.t-kicker`, links `.link .t-nota`. Header y footer usan el mismo vocabulario y las mismas fuentes (`landingNav`, `navigation`).
+- Fila inferior (`border-top rule`, `padding-top: var(--s-2)`, `.t-nota`): `© {año} MisTec` a la izquierda; `Posadas, Misiones · Argentina · Desde {siteConfig.founded}` (2021)`` a la derecha. Sin versión, sin email repetido.
 
 ### 7.10 Limpieza
 

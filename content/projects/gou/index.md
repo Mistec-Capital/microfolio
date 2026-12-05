@@ -1,12 +1,12 @@
 ---
-title: 'GoUP - Plataforma de Movilidad y Delivery'
+title: 'Gou - Plataforma de Movilidad y Delivery'
 date: '2026-06-01'
-location: 'Posadas, Argentina'
-coordinates: [-27.3621, -55.9007]
+location: 'Buenos Aires, Argentina'
+coordinates: [-34.6037, -58.3816]
 description: 'Plataforma white-label de ride-hailing y delivery: apps de pasajero y conductor, panel de administración, despacho en tiempo real, ruteo, pagos con MercadoPago y precios por zona y reglas. Monorepo Nx con frontends Flutter y APIs Node.'
 type: 'movilidad'
 tags: ['movilidad', 'ride-hailing', 'delivery', 'flutter', 'graphql', 'tiempo real', 'mercadopago', 'geolocalización', 'white-label']
-status: 'descontinuado'
+status: 'activo'
 featured: true
 authors:
   - name: 'MisTec'
@@ -15,7 +15,7 @@ authors:
 
 ## Descripción
 
-GoUP es una plataforma de movilidad y delivery tipo ride-hailing desplegada sobre una base white-label. Conecta pasajeros y conductores en tiempo real, calcula tarifas y rutas, gestiona pagos y permite a un administrador controlar precios, zonas y operaciones sin tocar código.
+Gou es una plataforma de movilidad y delivery tipo ride-hailing desplegada sobre una base white-label. Conecta pasajeros y conductores en tiempo real, calcula tarifas y rutas, gestiona pagos y permite a un administrador controlar precios, zonas y operaciones sin tocar código.
 
 El sistema se organiza en un ecosistema multi-rol con interfaces dedicadas para pasajero, conductor y administración, sobre un backend compartido en monorepo.
 

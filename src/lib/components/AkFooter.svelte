@@ -5,29 +5,25 @@
 	const year = new Date().getFullYear();
 	const wa = `https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')}`;
 
-	const empresa = [
-		{ name: 'Nosotros', href: `${base}/about` },
-		{ name: 'Proyectos', href: `${base}/projects` },
-		{ name: 'Lista', href: `${base}/list` },
-		{ name: 'Mapa', href: `${base}/map` }
-	];
-	const soluciones = [
-		{ name: 'Soluciones', href: `${base}/#soluciones` },
-		{ name: 'Cómo trabajamos', href: `${base}/#metodo` },
-		{ name: 'Alcance', href: `${base}/#alcance` }
-	];
+	// Índice: las secciones numeradas de la landing, las mismas anclas del header,
+	// con base para que funcionen desde cualquier página. Sitio: la nav de páginas.
+	const indice = siteConfig.landingNav.map((i) => ({ ...i, href: `${base}/${i.href}` }));
+	const sitio = siteConfig.navigation
+		.filter((i) => i.href !== '/')
+		.map((i) => ({ ...i, href: `${base}${i.href}` }));
 </script>
 
+<!-- La firma: el cierre lleva el bloque vertical (Manual de Identidad §03). -->
 <footer class="border-rule border-t">
 	<div class="container-brand py-s4">
 		<div class="grid-12 gap-y-s4">
 			<div class="col-span-12 md:col-span-4">
 				<img
-					src="{base}/brand/mistec-isotipo-bone.png"
+					src="{base}/brand/mistec-vertical-bone.png"
 					alt="MisTec"
-					width="45"
-					height="40"
-					class="h-10 w-auto"
+					width="217"
+					height="256"
+					class="h-16 w-auto"
 				/>
 				<p class="t-nota mt-s2 max-w-[32ch]">
 					Ingeniería de software y soluciones digitales para organizaciones públicas y privadas.
@@ -36,18 +32,22 @@
 			</div>
 
 			<div class="col-span-6 md:col-span-2 md:col-start-6">
-				<p class="t-kicker">Empresa</p>
+				<p class="t-kicker">Índice</p>
 				<ul class="mt-s2 gap-s1 flex flex-col">
-					{#each empresa as item (item.href)}
-						<li><a href={item.href} class="link t-nota">{item.name}</a></li>
+					{#each indice as item (item.href)}
+						<li>
+							<a href={item.href} class="link t-nota">
+								<span class="tnum">{item.n}</span> · {item.name}
+							</a>
+						</li>
 					{/each}
 				</ul>
 			</div>
 
 			<div class="col-span-6 md:col-span-2">
-				<p class="t-kicker">Soluciones</p>
+				<p class="t-kicker">Sitio</p>
 				<ul class="mt-s2 gap-s1 flex flex-col">
-					{#each soluciones as item (item.href)}
+					{#each sitio as item (item.href)}
 						<li><a href={item.href} class="link t-nota">{item.name}</a></li>
 					{/each}
 				</ul>
@@ -75,7 +75,7 @@
 			class="t-nota mt-s4 gap-s1 border-rule pt-s2 flex flex-col border-t md:flex-row md:justify-between"
 		>
 			<span>© {year} MisTec</span>
-			<span>Posadas, Misiones · Argentina · Desde 2020</span>
+			<span>Posadas, Misiones · Argentina · Desde {siteConfig.founded}</span>
 		</div>
 	</div>
 </footer>

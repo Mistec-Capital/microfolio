@@ -16,12 +16,19 @@ const INK = '#0A0A0A';
 
 await mkdir(OUT, { recursive: true });
 
-// Bloque horizontal e isotipo en bone sobre transparente, recortados al rectángulo que los contiene.
+// Bloque horizontal (cabecera), bloque vertical (cierre: footer) e isotipo en bone
+// sobre transparente, recortados al rectángulo que los contiene.
 await sharp(join(SRC, 'mistec-bloque-horizontal-transparente-bone.png'))
 	.trim()
 	.resize({ width: 720 })
 	.png()
 	.toFile(join(OUT, 'mistec-horizontal-bone.png'));
+
+await sharp(join(SRC, 'mistec-bloque-vertical-transparente-bone.png'))
+	.trim()
+	.resize({ height: 256 })
+	.png()
+	.toFile(join(OUT, 'mistec-vertical-bone.png'));
 
 await sharp(join(SRC, 'mistec-isotipo-transparente-bone.png'))
 	.trim()
