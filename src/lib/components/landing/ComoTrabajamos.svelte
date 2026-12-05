@@ -2,41 +2,35 @@
 	import SectionHead from './SectionHead.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 
+	// Una frase por paso; el texto completo del manual está en /about.
 	const PASOS = [
 		{
 			titulo: 'Descubrimiento',
-			texto:
-				'Comprender el contexto, identificar necesidades, relevar información y definir los objetivos del proyecto. Esta etapa permite construir una visión compartida entre el cliente y el equipo de trabajo.'
+			texto: 'Comprender el contexto, identificar necesidades y definir los objetivos del proyecto.'
 		},
 		{
 			titulo: 'Estrategia',
-			texto:
-				'Definir el alcance, priorizar objetivos, seleccionar tecnologías y establecer una hoja de ruta para el desarrollo de la solución.'
+			texto: 'Definir el alcance, priorizar objetivos y establecer una hoja de ruta.'
 		},
-		{
-			titulo: 'Diseño',
-			texto:
-				'Diseñar la experiencia de usuario, la arquitectura funcional y los componentes necesarios para garantizar una solución clara, intuitiva y eficiente.'
-		},
+		{ titulo: 'Diseño', texto: 'Diseñar la experiencia de usuario y la arquitectura funcional.' },
 		{
 			titulo: 'Desarrollo',
 			texto:
-				'Construir la solución mediante procesos de ingeniería de software orientados a la calidad, la seguridad y la escalabilidad.'
+				'Construir la solución con procesos orientados a la calidad, la seguridad y la escalabilidad.'
 		},
 		{
 			titulo: 'Implementación',
 			texto:
-				'Desplegar la solución, realizar pruebas, capacitar a los equipos y acompañar la puesta en funcionamiento.'
+				'Desplegar la solución, capacitar a los equipos y acompañar la puesta en funcionamiento.'
 		},
 		{
 			titulo: 'Evolución Continua',
-			texto:
-				'El lanzamiento de un producto representa el inicio de una nueva etapa. Acompañamos la evolución permanente de las soluciones implementadas mediante mantenimiento, incorporación de mejoras, optimización del rendimiento y desarrollo de nuevas funcionalidades.'
+			texto: 'Mantenimiento, mejoras, optimización del rendimiento y nuevas funcionalidades.'
 		}
 	];
 </script>
 
-<SectionHead id="metodo" n="04" label="Cómo trabajamos">
+<SectionHead id="metodo" n="03" label="Cómo trabajamos">
 	{#snippet title()}
 		Un proceso <span class="accent">continuo</span>.
 	{/snippet}

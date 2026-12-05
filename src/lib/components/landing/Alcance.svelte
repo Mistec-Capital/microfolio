@@ -26,7 +26,7 @@
 		'Administración Pública · Empresas Privadas · Industria · Comercio · Salud · Educación · Servicios · Organizaciones Sociales';
 </script>
 
-<SectionHead id="alcance" n="05" label="Alcance">
+<SectionHead id="alcance" n="04" label="Alcance">
 	{#snippet title()}
 		Experiencia <span class="accent">consolidada</span> en organizaciones de distintas características.
 	{/snippet}
@@ -49,7 +49,7 @@
 				<li class="reveal p-s3 text-mist">
 					<span
 						class="logo-tercero h-6 w-full"
-						style="--logo: url({base}{a.logo})"
+						style="mask-image: url({base}{a.logo}); -webkit-mask-image: url({base}{a.logo})"
 						role="img"
 						aria-label={a.nombre}
 					></span>

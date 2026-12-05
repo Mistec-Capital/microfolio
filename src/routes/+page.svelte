@@ -4,7 +4,7 @@
 	import { scrollReveal } from '$lib/actions/scrollReveal.js';
 	import Hero from '$lib/components/landing/Hero.svelte';
 	import QuienesSomos from '$lib/components/landing/QuienesSomos.svelte';
-	import PropuestaValor from '$lib/components/landing/PropuestaValor.svelte';
+	import Frase from '$lib/components/landing/Frase.svelte';
 	import Soluciones from '$lib/components/landing/Soluciones.svelte';
 	import ComoTrabajamos from '$lib/components/landing/ComoTrabajamos.svelte';
 	import Alcance from '$lib/components/landing/Alcance.svelte';
@@ -58,12 +58,13 @@
 <SeoHead title={siteConfig.title} {description} jsonLd={organizationJsonLd} />
 
 <div use:scrollReveal>
-	<Hero />
-	<QuienesSomos />
-	<PropuestaValor />
+	<!-- Primero qué se hace y la prueba; quiénes somos va al final, antes del contacto. -->
+	<Hero {stats} />
 	<Soluciones />
+	<Frase />
+	<Proyectos projects={destacados} total={stats.total} />
 	<ComoTrabajamos />
 	<Alcance {stats} />
-	<Proyectos projects={destacados} total={stats.total} />
+	<QuienesSomos />
 	<Contacto />
 </div>

@@ -38,11 +38,12 @@ export const siteConfig = {
 	// Navegación de la landing: anclas a las secciones numeradas del Manual
 	// Institucional. `n` es el número de la sección (el footer lo muestra como índice).
 	landingNav: [
-		{ name: 'Nosotros', href: '#nosotros', n: '01' },
-		{ name: 'Soluciones', href: '#soluciones', n: '03' },
-		{ name: 'Cómo trabajamos', href: '#metodo', n: '04' },
-		{ name: 'Proyectos', href: '#proyectos', n: '06' },
-		{ name: 'Contacto', href: '#contacto', n: '07' }
+		{ name: 'Soluciones', href: '#soluciones', n: '01' },
+		{ name: 'Proyectos', href: '#proyectos', n: '02' },
+		{ name: 'Cómo trabajamos', href: '#metodo', n: '03' },
+		{ name: 'Alcance', href: '#alcance', n: '04' },
+		{ name: 'Nosotros', href: '#nosotros', n: '05' },
+		{ name: 'Contacto', href: '#contacto', n: '06' }
 	],
 
 	// Navegación del resto de las páginas. /about se llama "Institucional" (el rótulo

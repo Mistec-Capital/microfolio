@@ -9,7 +9,7 @@
 
 <section id="contacto" class="section">
 	<div class="container-brand">
-		<p class="t-kicker reveal"><span class="tnum">07</span> · Contacto</p>
+		<p class="t-kicker reveal"><span class="tnum">06</span> · Contacto</p>
 
 		<div class="grid-12 mt-s2">
 			<div class="col-span-12 lg:col-span-5">

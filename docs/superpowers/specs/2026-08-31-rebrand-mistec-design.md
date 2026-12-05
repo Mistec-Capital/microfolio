@@ -6,6 +6,19 @@
 
 ---
 
+## 0. Actualización 2026-12-04 — estructura y texto de la landing
+
+Decidido con el usuario después de revisar la landing con la skill `landing-page-design` (elayadesign/ai-design-skills). Donde esta sección contradice a las de abajo, vale esta.
+
+- **Orden** (reemplaza la fila "Estructura de la landing" de §2 y la numeración de §5): Hero → 01 Soluciones → frase → 02 Proyectos → 03 Cómo trabajamos → 04 Alcance → 05 Quiénes somos → 06 Contacto. Primero qué se hace y la prueba; quiénes somos al final.
+- **Propuesta de valor** deja de ser una sección: su bajada y cuatro diferenciales viven dentro de 05 Quiénes somos. El acento *todo* se retira de la lista cerrada de §4.7.
+- **Hero** (reemplaza §5.0): botón principal `Hablemos de tu proyecto` → `#contacto`; secundario `Ver proyectos` → `/projects`. Debajo, una línea `.t-nota` con el conteo real (`proyectos · países · organismos públicos`). Ya no rige "sin cifras".
+- **Frase**: sección sin número ni acento entre 01 y 02, con la frase literal del manual encendida palabra por palabra (`landing/Frase.svelte`, acción `wordReveal`).
+- **Texto**: la landing lleva una línea por solución y una frase por paso; los valores, solo el nombre. El texto completo del manual está en `/about` (`content/about.md`).
+- **Navegación** (reemplaza §5.8): `landingNav` lista las seis secciones numeradas, sin saltos.
+- **Menú móvil** (reemplaza §7.2, último punto): panel a pantalla completa, ícono que gira de `menu` a `close`, enlaces con el revelado en secuencia.
+- Además: enlace "Saltar al contenido", `+error.svelte` con `fallback: '404.html'`, `text-wrap` en la escala tipográfica, `.btn:active`.
+
 ## 1. Objetivo
 
 Alinear el sitio (`mistec-capital.com`, SvelteKit + Tailwind 4) con los manuales de marca MisTec de agosto 2026: marca nueva, una sola familia tipográfica, economía de ámbar, una sola cara cromática, composición a la izquierda, motion contenido, iconografía del sistema, y contenido con la voz institucional. La landing se rehace siguiendo el orden del Manual Institucional; el resto del sitio se migra al nuevo sistema sin rehacer su lógica.

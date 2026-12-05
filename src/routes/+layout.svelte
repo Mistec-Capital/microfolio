@@ -21,9 +21,11 @@
 	});
 </script>
 
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
 <AkHeader />
 
-<main class="bg-ink">
+<main id="contenido" class="bg-ink">
 	{#if isHome}
 		{@render children()}
 	{:else}

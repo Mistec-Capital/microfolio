@@ -29,7 +29,9 @@ async function createConfig() {
 			adapter: adapter({
 				pages: 'build',
 				assets: 'build',
-				fallback: undefined,
+				// 404.html: GitHub Pages lo sirve ante cualquier ruta inexistente y
+				// renderiza src/routes/+error.svelte.
+				fallback: '404.html',
 				precompress: false,
 				strict: true
 			}),

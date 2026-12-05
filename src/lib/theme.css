@@ -97,6 +97,7 @@
 		letter-spacing: -0.022em;
 		line-height: 1.04;
 		color: var(--bone);
+		text-wrap: balance;
 	}
 	.t-subtitulo {
 		font-size: 2rem;
@@ -104,6 +105,7 @@
 		letter-spacing: -0.016em;
 		line-height: 1.08;
 		color: var(--bone);
+		text-wrap: balance;
 	}
 	.t-bajada {
 		font-size: 1.25rem;
@@ -112,6 +114,7 @@
 		line-height: 1.45;
 		color: var(--mist);
 		max-width: 62ch;
+		text-wrap: pretty;
 	}
 	.t-cuerpo {
 		font-size: 1rem;
@@ -120,6 +123,7 @@
 		line-height: 1.55;
 		color: var(--bone);
 		max-width: 62ch;
+		text-wrap: pretty;
 	}
 	.t-nota {
 		font-size: 0.8125rem;
@@ -127,6 +131,7 @@
 		letter-spacing: 0;
 		line-height: 1.45;
 		color: var(--mist);
+		text-wrap: pretty;
 	}
 	.t-kicker {
 		font-size: 0.6875rem;
@@ -207,12 +212,15 @@
 	}
 
 	/* Logo de tercero: el SVG hace de máscara y toma el color del texto,
-	   así la marca ajena entra monocroma al sistema. */
+	   así la marca ajena entra monocroma al sistema. La imagen va en el
+	   atributo style del elemento (mask-image) y no en una variable: una url()
+	   relativa dentro de var() se resuelve contra esta hoja de estilos, y en
+	   el HTML prerenderizado (base relativo) apuntaba a _app/immutable/assets. */
 	.logo-tercero {
 		display: block;
 		background-color: currentColor;
-		mask: var(--logo) no-repeat left center / contain;
-		-webkit-mask: var(--logo) no-repeat left center / contain;
+		mask: no-repeat left center / contain;
+		-webkit-mask: no-repeat left center / contain;
 	}
 
 	/* ---- Componentes base: cuatro estados, un recurso por cambio ---- */
@@ -236,6 +244,12 @@
 	}
 	.btn:hover {
 		background-color: var(--bone);
+		color: var(--ink);
+	}
+	/* Presionado: el mismo recurso que el hover (relleno), un paso más abajo. */
+	.btn:active {
+		background-color: var(--mist);
+		border-color: var(--mist);
 		color: var(--ink);
 	}
 	.btn-square {
@@ -323,6 +337,50 @@
 		background-color: var(--amber);
 		vertical-align: middle;
 		flex-shrink: 0;
+	}
+
+	/* Salto al contenido: primer foco de teclado de cada página. Invisible
+	   hasta recibir foco; ahí aparece sobre el header. */
+	.skip-link {
+		position: fixed;
+		top: var(--s-1);
+		left: var(--s-1);
+		z-index: 60;
+		display: inline-flex;
+		align-items: center;
+		height: 48px;
+		padding: 0 24px;
+		border-radius: var(--radius);
+		background-color: var(--bone);
+		color: var(--ink);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		line-height: 1;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.skip-link:focus-visible {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	/* ---- Frase: las palabras pasan de apagadas a plenas al scrollear ----
+	   Sin JS (o con movimiento reducido) nunca se arma y se lee completa.
+	   Solo cambia la opacidad; la acción wordReveal marca cada palabra. */
+	.frase-palabra {
+		transition: opacity var(--d-media) var(--ease);
+	}
+	.frase.armada .frase-palabra {
+		opacity: 0.3;
+	}
+	.frase.armada .frase-palabra.activa {
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.frase.armada .frase-palabra {
+			opacity: 1;
+			transition: none;
+		}
 	}
 
 	/* ---- Markdown ---- */

@@ -7,7 +7,7 @@
 	let { projects, total } = $props();
 </script>
 
-<SectionHead id="proyectos" n="06" label="Proyectos">
+<SectionHead id="proyectos" n="02" label="Proyectos">
 	{#snippet title()}
 		Proyectos <span class="accent">destacados</span>.
 	{/snippet}

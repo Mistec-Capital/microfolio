@@ -3,7 +3,6 @@
 	import { base } from '$app/paths';
 	import { siteConfig } from '$lib/config.js';
 	import { isHomeRoute, isActiveNav } from '$lib/nav.js';
-	import Icon from '$lib/components/Icon.svelte';
 
 	let routeId = $derived($page.route.id);
 	let isHome = $derived(isHomeRoute(routeId));
@@ -17,6 +16,24 @@
 		window.addEventListener('scroll', onScroll, { passive: true });
 		onScroll();
 		return () => window.removeEventListener('scroll', onScroll);
+	});
+
+	// Menú móvil a pantalla completa: mientras está abierto la página no scrollea.
+	// Se cierra con Escape y al pasar al ancho de escritorio.
+	$effect(() => {
+		if (!open) return;
+		const root = document.documentElement;
+		const desktop = window.matchMedia('(min-width: 1024px)');
+		const close = () => (open = false);
+		const onKey = (e) => e.key === 'Escape' && close();
+		root.style.overflow = 'hidden';
+		window.addEventListener('keydown', onKey);
+		desktop.addEventListener('change', close);
+		return () => {
+			root.style.overflow = '';
+			window.removeEventListener('keydown', onKey);
+			desktop.removeEventListener('change', close);
+		};
 	});
 
 	function hrefOf(item) {
@@ -59,22 +76,43 @@
 			{/each}
 		</nav>
 
+		<!-- Las tres líneas del ícono `menu` giran hasta formar el `close`:
+		     mismo trazo y misma caja de 24 que Icon.svelte. -->
 		<button
 			type="button"
-			class="text-bone -mr-2 cursor-pointer p-2 lg:hidden"
+			class="menu-toggle text-bone -mr-2 cursor-pointer p-2 lg:hidden"
+			class:abierto={open}
 			onclick={() => (open = !open)}
 			aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
 			aria-expanded={open}
+			aria-controls="menu-movil"
 		>
-			<Icon name={open ? 'close' : 'menu'} size={24} />
+			<svg
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="butt"
+				aria-hidden="true"
+			>
+				<path d="M3 6h18" />
+				<path d="M3 12h18" />
+				<path d="M3 18h18" />
+			</svg>
 		</button>
 	</div>
 
 	{#if open}
-		<nav class="border-rule bg-ink border-t lg:hidden" aria-label="Principal">
+		<nav
+			id="menu-movil"
+			class="menu-panel border-rule bg-ink h-[calc(100dvh-4rem)] overflow-y-auto border-t lg:hidden"
+			aria-label="Principal"
+		>
 			<ul class="container-brand list-rule py-s2">
-				{#each navItems as item (item.href)}
-					<li>
+				{#each navItems as item, i (item.href)}
+					<li class="reveal visible reveal-{Math.min(i + 1, 6)}">
 						<a href={hrefOf(item)} class="t-bajada text-bone block" onclick={() => (open = false)}>
 							{item.name}
 						</a>
@@ -84,3 +122,39 @@
 		</nav>
 	{/if}
 </header>
+
+<style>
+	/* Dentro del SVG el origen se mide en unidades del viewBox (24). Cada línea
+	   primero viaja al centro y después gira sobre él. */
+	.menu-toggle path {
+		transform-origin: 12px 12px;
+		transition:
+			transform var(--d-media) var(--ease),
+			opacity var(--d-breve) var(--ease);
+	}
+	.menu-toggle.abierto path:nth-child(1) {
+		transform: rotate(45deg) translateY(6px) scaleX(1.1);
+	}
+	.menu-toggle.abierto path:nth-child(2) {
+		opacity: 0;
+	}
+	.menu-toggle.abierto path:nth-child(3) {
+		transform: rotate(-45deg) translateY(-6px) scaleX(1.1);
+	}
+	.menu-panel {
+		animation: menu-aparece var(--d-media) var(--ease) both;
+	}
+	@keyframes menu-aparece {
+		from {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.menu-toggle path {
+			transition: none;
+		}
+		.menu-panel {
+			animation: none;
+		}
+	}
+</style>

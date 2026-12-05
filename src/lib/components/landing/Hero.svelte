@@ -1,6 +1,8 @@
 <script>
 	import { base } from '$app/paths';
 	import Icon from '$lib/components/Icon.svelte';
+
+	let { stats } = $props();
 </script>
 
 <!-- La entrada: una sola idea. Como la portada de presentación del manual,
@@ -31,8 +33,15 @@
 		</div>
 
 		<div class="reveal reveal-3 mt-s3 gap-s2 flex flex-wrap items-center">
-			<a class="btn" href="{base}/projects">Ver proyectos</a>
-			<a class="btn-text" href="#contacto">Hablemos <Icon name="arrow-right" size={20} /></a>
+			<a class="btn" href="#contacto">Hablemos de tu proyecto</a>
+			<a class="btn-text" href="{base}/projects">
+				Ver proyectos <Icon name="arrow-right" size={20} />
+			</a>
 		</div>
+
+		<!-- La prueba junto a la promesa: conteo real de content/projects. -->
+		<p class="t-nota tnum reveal reveal-4 mt-s3">
+			{stats.total} proyectos · {stats.countries} países · {stats.government} organismos públicos
+		</p>
 	</div>
 </section>
