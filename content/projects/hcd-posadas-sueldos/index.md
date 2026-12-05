@@ -9,6 +9,7 @@ tags: ['web', 'autenticación', 'gobierno', 'otp', 'pdf', 'sector-público']
 authors:
   - name: 'MISTEC'
     role: 'Desarrollo Full Stack'
+status: 'en mantenimiento'
 featured: true
 ---
 

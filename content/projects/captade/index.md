@@ -16,6 +16,10 @@ status: 'activo'
 
 CAPTADE es un sistema de evaluación educativa que permite gestionar escuelas, estudiantes y sesiones de evaluación con dos flujos paralelos: tests físicos (mediciones de rendimiento) y evaluaciones psicológicas. Incluye roles diferenciados (admin, supervisor, evaluador) con permisos granulares, dashboards estadísticos, exportación de resultados y generación de informes en PDF. Cuenta además con una aplicación móvil offline que permite a los evaluadores tomar mediciones en campo sin conexión y sincronizar los datos al servidor cuando vuelven a tener internet.
 
+## Origen
+
+CAPTADE es la evolución del Sistema de Captación de Talentos Deportivos que desarrollamos en 2023 para el Ministerio de Deportes de Misiones: una plataforma web y móvil con la que docentes de educación física evaluaban el rendimiento físico de alumnos de escuelas provinciales y generaban informes según los baremos del ministerio. La versión actual suma la evaluación psicológica, roles y permisos granulares y una app offline-first para el trabajo en campo.
+
 ## Funcionalidades Principales
 
 - Gestión integral de escuelas, estudiantes y sesiones de evaluación

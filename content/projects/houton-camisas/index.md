@@ -9,6 +9,7 @@ tags: ['e-commerce', 'personalización', 'moda', 'configurador de productos', 's
 authors:
   - name: 'MISTEC'
     role: 'Desarrollo Full Stack'
+status: 'entregado'
 featured: false
 ---
 
