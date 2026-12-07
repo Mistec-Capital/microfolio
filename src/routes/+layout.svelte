@@ -5,6 +5,15 @@
 	import AkHeader from '$lib/components/AkHeader.svelte';
 	import AkFooter from '$lib/components/AkFooter.svelte';
 	import { isHomeRoute } from '$lib/nav.js';
+	import { useI18n } from '$lib/i18n/current.svelte.js';
+
+	const i18n = useI18n();
+
+	// hooks.server.js pone <html lang> en el HTML prerenderizado; al navegar sin
+	// recargar (p. ej. con el selector de idioma) se actualiza acá.
+	$effect(() => {
+		document.documentElement.lang = i18n.lang;
+	});
 
 	let { children } = $props();
 
@@ -21,7 +30,7 @@
 	});
 </script>
 
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<a class="skip-link" href="#contenido">{i18n.m.skip}</a>
 
 <AkHeader />
 

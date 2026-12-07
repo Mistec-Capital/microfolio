@@ -2,6 +2,7 @@ import { readdir, readFile } from 'fs/promises';
 import { join } from 'path';
 import { parse } from 'yaml';
 import { siteConfig } from '$lib/config.js';
+import { LOCALES, localizePath } from '$lib/i18n/index.js';
 
 export const prerender = true;
 
@@ -41,11 +42,19 @@ async function loadProjectEntries() {
 	return entries;
 }
 
-function urlNode({ path, lastmod, changefreq, priority }, base) {
-	const loc = `${base}${path}`.replace(/\/+$/, '') || base;
+const absolute = (path, base) => `${base}${path}`.replace(/\/+$/, '') || base;
+
+function urlNode({ path, lastmod, changefreq, priority }, base, lang) {
+	const loc = absolute(localizePath(path, lang), base);
+	// Cada URL declara sus versiones en los otros idiomas.
+	const alternates = LOCALES.map(
+		(l) =>
+			`    <xhtml:link rel="alternate" hreflang="${l}" href="${absolute(localizePath(path, l), base)}"/>`
+	);
 	return [
 		'  <url>',
 		`    <loc>${loc}</loc>`,
+		...alternates,
 		lastmod ? `    <lastmod>${lastmod}</lastmod>` : null,
 		changefreq ? `    <changefreq>${changefreq}</changefreq>` : null,
 		typeof priority === 'number' ? `    <priority>${priority.toFixed(1)}</priority>` : null,
@@ -61,8 +70,8 @@ export async function GET() {
 	const all = [...STATIC_ROUTES, ...projectEntries];
 	const xml = [
 		'<?xml version="1.0" encoding="UTF-8"?>',
-		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-		...all.map((entry) => urlNode(entry, base)),
+		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+		...LOCALES.flatMap((lang) => all.map((entry) => urlNode(entry, base, lang))),
 		'</urlset>'
 	].join('\n');
 

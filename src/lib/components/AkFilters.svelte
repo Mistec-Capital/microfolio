@@ -1,5 +1,9 @@
 <script>
 	import { categoryLabel } from '$lib/utils/categories.js';
+	import { useI18n } from '$lib/i18n/current.svelte.js';
+
+	const i18n = useI18n();
+	let m = $derived(i18n.m.filters);
 
 	let {
 		projects,
@@ -29,16 +33,11 @@
 
 <div class="reveal gap-s2 border-rule pb-s3 flex flex-col border-b">
 	<label class="block max-w-md">
-		<span class="sr-only">Buscar proyectos</span>
-		<input
-			type="search"
-			class="input"
-			placeholder="Buscar por título, descripción o tag"
-			bind:value={searchTerm}
-		/>
+		<span class="sr-only">{m.searchLabel}</span>
+		<input type="search" class="input" placeholder={m.searchPlaceholder} bind:value={searchTerm} />
 	</label>
 
-	<div class="gap-s1 flex flex-wrap" role="group" aria-label="Filtrar por categoría">
+	<div class="gap-s1 flex flex-wrap" role="group" aria-label={m.filterAria}>
 		{#each projectTypes as type (type)}
 			<button
 				type="button"
@@ -46,7 +45,7 @@
 				aria-pressed={selectedType === type}
 				onclick={() => (selectedType = type)}
 			>
-				{categoryLabel(type)}
+				{categoryLabel(type, i18n.lang)}
 			</button>
 		{/each}
 	</div>
@@ -54,7 +53,7 @@
 	{#if showResultsCount}
 		<p class="t-nota">
 			<span class="tnum text-bone">{filteredProjects.length}</span>
-			{filteredProjects.length === 1 ? 'proyecto' : 'proyectos'}
+			{m.count(filteredProjects.length)}
 		</p>
 	{/if}
 </div>

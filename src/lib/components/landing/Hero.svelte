@@ -1,6 +1,10 @@
 <script>
 	import { base } from '$app/paths';
 	import Icon from '$lib/components/Icon.svelte';
+	import { useI18n } from '$lib/i18n/current.svelte.js';
+
+	const i18n = useI18n();
+	let m = $derived(i18n.m.hero);
 
 	let { stats } = $props();
 </script>
@@ -20,28 +24,28 @@
 	/>
 
 	<div class="container-brand relative">
-		<p class="t-kicker reveal">Ingeniería de software y soluciones digitales · Posadas, Misiones</p>
+		<p class="t-kicker reveal">{m.rotulo}</p>
 
 		<div class="grid-12 mt-s2">
 			<h1 class="t-titulo reveal reveal-1 col-span-12 lg:col-span-9">
-				Ingeniería aplicada a <span class="accent">resolver</span> problemas.
+				{m.title[0]}<span class="accent">{m.title[1]}</span>{m.title[2]}
 			</h1>
 			<p class="t-bajada reveal reveal-2 mt-s2 col-span-12 lg:col-span-7">
-				Diseñamos, desarrollamos e implementamos plataformas tecnológicas para organizaciones
-				públicas y privadas. Soluciones confiables, escalables y sostenibles.
+				{m.lead}
 			</p>
 		</div>
 
 		<div class="reveal reveal-3 mt-s3 gap-s2 flex flex-wrap items-center">
-			<a class="btn" href="#contacto">Hablemos de tu proyecto</a>
-			<a class="btn-text" href="{base}/projects">
-				Ver proyectos <Icon name="arrow-right" size={20} />
+			<a class="btn" href="#contacto">{m.cta}</a>
+			<a class="btn-text" href="{base}{i18n.href('/projects')}">
+				{m.seeProjects}
+				<Icon name="arrow-right" size={20} />
 			</a>
 		</div>
 
 		<!-- La prueba junto a la promesa: conteo real de content/projects. -->
 		<p class="t-nota tnum reveal reveal-4 mt-s3">
-			{stats.total} proyectos · {stats.countries} países · {stats.government} organismos públicos
+			{m.stats(stats)}
 		</p>
 	</div>
 </section>

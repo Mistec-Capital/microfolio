@@ -7,7 +7,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 async function createConfig() {
-	const entries = ['/', '/projects', '/list', '/map', '/about', '/sitemap.xml'];
+	// Cada página en español (raíz) y en los idiomas con prefijo (src/lib/i18n).
+	const LANG_PREFIXES = ['', '/en', '/it'];
+	const pages = ['/', '/projects', '/list', '/map', '/about'];
+	const entries = ['/sitemap.xml'];
 
 	try {
 		const projectsPath = join(process.cwd(), 'content/projects');
@@ -15,7 +18,11 @@ async function createConfig() {
 
 		for (const folder of projectFolders) {
 			if (folder.startsWith('.') || folder.endsWith('.zip')) continue;
-			entries.push(`/projects/${folder}`);
+			pages.push(`/projects/${folder}`);
+		}
+
+		for (const prefix of LANG_PREFIXES) {
+			for (const page of pages) entries.push(prefix + (page === '/' && prefix ? '' : page));
 		}
 
 		console.log(`Generated ${entries.length} prerender entries`);

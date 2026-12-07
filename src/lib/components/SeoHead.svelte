@@ -1,6 +1,16 @@
 <script>
 	import { page } from '$app/stores';
 	import { siteConfig } from '$lib/config.js';
+	import {
+		LOCALES,
+		OG_LOCALES,
+		DEFAULT_LOCALE,
+		localizePath,
+		pathFromRoute
+	} from '$lib/i18n/index.js';
+	import { useI18n } from '$lib/i18n/current.svelte.js';
+
+	const i18n = useI18n();
 
 	let {
 		title,
@@ -19,6 +29,15 @@
 		title === siteConfig.title ? siteConfig.title : `${title} — ${siteConfig.title}`
 	);
 	let canonical = $derived(`${baseUrl}${$page.url.pathname}`.replace(/\/+$/, '') || baseUrl);
+
+	// La misma página en cada idioma, para hreflang (sin ruta, como en la 404, no hay alternativas).
+	let routePath = $derived(pathFromRoute($page.route.id, $page.params));
+	const absolute = (path) => `${baseUrl}${path}`.replace(/\/+$/, '') || baseUrl;
+	let alternates = $derived(
+		routePath
+			? LOCALES.map((lang) => ({ lang, href: absolute(localizePath(routePath, lang)) }))
+			: []
+	);
 
 	let usingDefaultImage = $derived(!image);
 	let absImage = $derived(
@@ -40,6 +59,16 @@
 	<title>{fullTitle}</title>
 	<meta name="description" content={description} />
 	<link rel="canonical" href={canonical} />
+	{#each alternates as alt (alt.lang)}
+		<link rel="alternate" hreflang={alt.lang} href={alt.href} />
+	{/each}
+	{#if alternates.length}
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href={alternates.find((a) => a.lang === DEFAULT_LOCALE).href}
+		/>
+	{/if}
 
 	{#if noindex}
 		<meta name="robots" content="noindex, nofollow" />
@@ -50,7 +79,10 @@
 	<!-- Open Graph -->
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={siteConfig.title} />
-	<meta property="og:locale" content={siteConfig.locale} />
+	<meta property="og:locale" content={OG_LOCALES[i18n.lang]} />
+	{#each LOCALES.filter((l) => l !== i18n.lang) as l (l)}
+		<meta property="og:locale:alternate" content={OG_LOCALES[l]} />
+	{/each}
 	<meta property="og:title" content={fullTitle} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonical} />

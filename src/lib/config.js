@@ -35,24 +35,25 @@ export const siteConfig = {
 		{ nombre: 'Hikvision', detalle: 'Partner', logo: '/brand/aliados/hikvision.svg' }
 	],
 
+	// Los nombres visibles salen de src/lib/i18n/messages.js por `key`; `name` es el español.
 	// Navegación de la landing: anclas a las secciones numeradas del Manual
 	// Institucional. `n` es el número de la sección (el footer lo muestra como índice).
 	landingNav: [
-		{ name: 'Soluciones', href: '#soluciones', n: '01' },
-		{ name: 'Proyectos', href: '#proyectos', n: '02' },
-		{ name: 'Cómo trabajamos', href: '#metodo', n: '03' },
-		{ name: 'Alcance', href: '#alcance', n: '04' },
-		{ name: 'Nosotros', href: '#nosotros', n: '05' },
-		{ name: 'Contacto', href: '#contacto', n: '06' }
+		{ key: 'soluciones', name: 'Soluciones', href: '#soluciones', n: '01' },
+		{ key: 'proyectos', name: 'Proyectos', href: '#proyectos', n: '02' },
+		{ key: 'metodo', name: 'Cómo trabajamos', href: '#metodo', n: '03' },
+		{ key: 'alcance', name: 'Alcance', href: '#alcance', n: '04' },
+		{ key: 'nosotros', name: 'Nosotros', href: '#nosotros', n: '05' },
+		{ key: 'contacto', name: 'Contacto', href: '#contacto', n: '06' }
 	],
 
 	// Navegación del resto de las páginas. /about se llama "Institucional" (el rótulo
 	// de esa página) para que "Nosotros" nombre solo a la sección 01 de la landing.
 	navigation: [
-		{ name: 'Inicio', href: '/' },
-		{ name: 'Proyectos', href: '/projects' },
-		{ name: 'Lista', href: '/list' },
-		{ name: 'Mapa', href: '/map' },
-		{ name: 'Institucional', href: '/about' }
+		{ key: 'home', name: 'Inicio', href: '/' },
+		{ key: 'projects', name: 'Proyectos', href: '/projects' },
+		{ key: 'list', name: 'Lista', href: '/list' },
+		{ key: 'map', name: 'Mapa', href: '/map' },
+		{ key: 'about', name: 'Institucional', href: '/about' }
 	]
 };

@@ -1,7 +1,7 @@
-import { readdir, readFile } from 'fs/promises';
+import { readdir } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
-import { parse } from 'yaml';
+import { readLocalizedMarkdown } from './content.js';
 
 // Get base path from environment - same logic as svelte.config.js
 const basePath =
@@ -11,46 +11,41 @@ const basePath =
 			? '/microfolio'
 			: '';
 
-export async function loadProjects() {
-	const projectsPath = join(process.cwd(), 'content/projects');
+export const PROJECTS_DIR = join(process.cwd(), 'content/projects');
 
+/** Carpetas de proyectos (una por ficha). */
+export async function listProjectSlugs() {
+	const folders = await readdir(PROJECTS_DIR);
+	return folders.filter(
+		(f) =>
+			!f.startsWith('.') && !f.endsWith('.zip') && existsSync(join(PROJECTS_DIR, f, 'index.md'))
+	);
+}
+
+/** Todas las fichas en el idioma pedido, de la más nueva a la más vieja. */
+export async function loadProjects(lang = 'es') {
 	try {
-		const projectFolders = await readdir(projectsPath);
 		const projects = [];
 
-		for (const folder of projectFolders) {
-			if (folder.startsWith('.') || folder.endsWith('.zip')) continue;
-
-			const indexPath = join(projectsPath, folder, 'index.md');
-
+		for (const folder of await listProjectSlugs()) {
 			try {
-				const content = await readFile(indexPath, 'utf-8');
-				const [, frontmatter] = content.split('---');
-				const metadata = parse(frontmatter);
+				const projectPath = join(PROJECTS_DIR, folder);
+				const { metadata } = await readLocalizedMarkdown(projectPath, 'index.md', lang, {
+					withBody: false
+				});
 
-				// Check if WebP thumbnail exists
-				const projectPath = join(projectsPath, folder);
-				const webpPath = join(projectPath, 'thumbnail.webp');
-				const hasWebP = existsSync(webpPath);
-
-				const project = {
+				projects.push({
 					slug: folder,
 					...metadata,
 					thumbnailSrc: basePath + '/content/projects/' + folder + '/thumbnail.jpg',
-					hasWebP
-				};
-
-				projects.push(project);
+					hasWebP: existsSync(join(projectPath, 'thumbnail.webp'))
+				});
 			} catch (err) {
 				console.warn('Error loading project ' + folder + ':', err);
 			}
 		}
 
-		// Sort projects by date only (newest first)
-		projects.sort((a, b) => {
-			return new Date(b.date) - new Date(a.date);
-		});
-
+		projects.sort((a, b) => new Date(b.date) - new Date(a.date));
 		return projects;
 	} catch (error) {
 		console.error('Error loading projects:', error);

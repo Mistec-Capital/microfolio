@@ -1,32 +1,19 @@
 // Etiquetas y helpers puros para las fichas de proyecto.
 // No importa fs: se usa tanto en el servidor como en el cliente.
+import { t } from '../i18n/index.js';
 
-const LABELS = {
-	todos: 'Todos',
-	saas: 'SaaS',
-	'mobile-app': 'App móvil',
-	mobile: 'App móvil',
-	'e-commerce': 'E-commerce',
-	ecommerce: 'E-commerce',
-	'gobierno-digital': 'Gobierno digital',
-	logistica: 'Logística',
-	'recursos-humanos': 'RRHH',
-	'gestion-administrativa': 'Administrativo',
-	'gestion-deportiva': 'Gestión deportiva',
-	'gis-mapas': 'GIS',
-	ia: 'IA',
-	iot: 'IoT',
-	salud: 'Salud',
-	'punto de venta': 'Punto de venta',
-	movilidad: 'Movilidad',
-	juegos: 'Juegos',
-	datos: 'Datos'
-};
-
-export function categoryLabel(type) {
+/** Etiqueta de la categoría (`type` de la ficha) en el idioma pedido. */
+export function categoryLabel(type, lang = 'es') {
+	const labels = t(lang).categories;
 	const key = (type || '').toLowerCase().trim();
-	if (!key) return 'Proyecto';
-	return LABELS[key] ?? type;
+	if (!key) return labels._default;
+	return labels[key] ?? type;
+}
+
+/** Etiqueta del estado (`status` de la ficha, que se escribe en español). */
+export function statusLabel(status, lang = 'es') {
+	const key = (status || '').toLowerCase().trim();
+	return t(lang).statuses[key] ?? status ?? '';
 }
 
 export function isInDevelopment(status) {
