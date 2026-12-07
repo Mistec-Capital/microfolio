@@ -18,7 +18,9 @@ const LABELS = {
 	iot: 'IoT',
 	salud: 'Salud',
 	'punto de venta': 'Punto de venta',
-	movilidad: 'Movilidad'
+	movilidad: 'Movilidad',
+	juegos: 'Juegos',
+	datos: 'Datos'
 };
 
 export function categoryLabel(type) {
